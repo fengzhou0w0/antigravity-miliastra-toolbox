@@ -1,14 +1,16 @@
 <h1 align="center">反重力千星工具箱</h1>
 
-<p>
-  <img align="left" src="./assets/logo.svg" width="112" height="112" alt="Antigravity Miliastra Toolbox Logo">
-</p>
-
-<p>将 <a href="https://github.com/duduk233/Miliastra-toolbox">Miliastra-toolbox</a>（千星沙箱 / 《原神》千星奇域 UGC 编辑器知识库）打包为独立的 <strong>Google Antigravity</strong> 全局插件（插件 ID：<code>miliastra-toolbox</code>）。</p>
-
-<p>本项目是 <a href="https://github.com/fengzhou0w0/antigravity-miliastra-simulator">antigravity-miliastra-simulator</a> 的<strong>官方推荐伴生插件</strong>，为 2D + Lua 与服务端节点图开发提供即开即用的知识库检索能力。</p>
-
-<br clear="left" />
+<table>
+  <tr>
+    <td width="136" align="center" valign="middle">
+      <img src="./assets/logo.svg" width="112" height="112" alt="Antigravity Miliastra Toolbox Logo">
+    </td>
+    <td valign="middle">
+      <p>将 <a href="https://github.com/duduk233/Miliastra-toolbox">Miliastra-toolbox</a>（千星沙箱 / 《原神》千星奇域 UGC 编辑器知识库）打包为独立的 <strong>Google Antigravity</strong> 全局插件（插件 ID：<code>miliastra-toolbox</code>）。</p>
+      <p>本项目是 <a href="https://github.com/fengzhou0w0/antigravity-miliastra-simulator">antigravity-miliastra-simulator</a> 的<strong>官方推荐伴生插件</strong>，为 2D + Lua 与服务端节点图开发提供即开即用的知识库检索能力。</p>
+    </td>
+  </tr>
+</table>
 
 <p align="center">
   <a href="https://github.com/fengzhou0w0/antigravity-miliastra-simulator">伴生模拟器插件</a> |
