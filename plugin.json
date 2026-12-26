@@ -1,0 +1,17 @@
+{
+  "name": "miliastra-toolbox",
+  "displayName": "千星奇域工具箱",
+  "version": "1.2.0",
+  "description": "千星沙箱（原神千星奇域 UGC 编辑器）知识库 MCP 与双 Skill：支持服务端节点图、系统配置与排障检索，以及客户端 2D 控件与 Lua 脚本 API 查询。",
+  "author": {
+    "name": "duduk233",
+    "url": "https://github.com/duduk233"
+  },
+  "homepage": "https://ugc.070077.xyz",
+  "repository": "https://github.com/duduk233/Miliastra-toolbox",
+  "suggestedPrompts": [
+    "帮我查一下千星沙箱里嘲讽目标和仇恨系统的配置方法",
+    "千星奇域客户端预设按钮控件怎么挂载和调用 Lua 脚本？",
+    "为什么我的碰撞触发器进入区域后没有触发？帮我排查一下"
+  ]
+}

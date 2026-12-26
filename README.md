@@ -1,0 +1,46 @@
+# 千星奇域工具箱（Antigravity Miliastra Toolbox）
+
+将 [Miliastra-toolbox](https://github.com/duduk233/Miliastra-toolbox)（千星沙箱 / 《原神》千星奇域 UGC 编辑器知识库）打包为独立的 **Google Antigravity** 全局插件（插件 ID：`miliastra-toolbox`）。
+
+本项目是 [antigravity-miliastra-simulator](https://github.com/fengzhou0w0/antigravity-miliastra-simulator) 的**官方推荐伴生插件**：安装模拟器进行 2D + Lua 游戏开发时，建议同时安装本插件，以获得完整的服务端节点图与客户端 2D 控件/Lua API 知识库检索能力。
+
+## 包含内容
+
+- **MCP Server（`miliastra-toolbox`）**：通过 Streamable HTTP 接入 `http://qx-mcp.070077.xyz/mcp`（无需本地启动 Python 或 Node 后台服务），提供 6 个知识库工具：
+  - 服务端：`get_node_info`、`list_documents`、`get_document`、`rag_search`
+  - 客户端 Lua：`list_client_documents`、`get_client_document`
+- **Skill `miliastra-knowledge`**：服务端节点图、系统配置、官方指南/教程/FAQ 与排障查询指引（附 `references/tools.md`）。
+- **Skill `miliastra-knowledge-lua`**：客户端 2D 控件与客户端脚本（Lua）API 查询指引。
+
+> 当远程 MCP 暂时不可用时，两套 Skill 均内置了向 `https://ugc.070077.xyz/api/v1/skills/miliastra-knowledge/tools` 发起 HTTP `POST` 请求的兜底说明。
+
+## 一键安装
+
+> 零运行时依赖：只需要将本插件目录部署到 `~/.gemini/config/plugins/miliastra-toolbox`，安装后可在 Antigravity 中通过 `customization://miliastra-toolbox` 管理。
+
+### Windows（PowerShell）
+
+```powershell
+git clone https://github.com/fengzhou0w0/antigravity-miliastra-toolbox.git
+cd antigravity-miliastra-toolbox
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\scripts\install.ps1
+```
+
+如果系统只有 Windows PowerShell 5.1，把 `pwsh` 换成 `powershell` 即可。
+
+### macOS / Linux
+
+```bash
+git clone https://github.com/fengzhou0w0/antigravity-miliastra-toolbox.git
+cd antigravity-miliastra-toolbox
+bash ./scripts/install.sh
+```
+
+### 配合 `antigravity-miliastra-simulator` 使用
+
+两个插件彼此解耦、可按需单独启停；但在使用 `antigravity-miliastra-simulator` 的七步工作流时，系统会直接调用本插件提供的 `miliastra-toolbox_miliastra-toolbox` MCP 工具（`list_client_documents` / `get_client_document` 等）查询客户端控件与 Lua API 文档。因此强烈建议一并安装并保持启用状态。
+
+## 致谢与许可
+
+- 上游知识库平台与 Skill 来源于 `duduk233` 的 [Miliastra-toolbox](https://github.com/duduk233/Miliastra-toolbox) 与 [dsh-plugin-miliastra-toolbox](https://github.com/duduk233/dsh-plugin-miliastra-toolbox)。
+- 详见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) 与 [LICENSE](./LICENSE)。
