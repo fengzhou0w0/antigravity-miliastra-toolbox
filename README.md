@@ -1,8 +1,27 @@
-# 反重力千星工具箱
+<h1 align="center">反重力千星工具箱</h1>
 
-将 [Miliastra-toolbox](https://github.com/duduk233/Miliastra-toolbox)（千星沙箱 / 《原神》千星奇域 UGC 编辑器知识库）打包为独立的 **Google Antigravity** 全局插件（插件 ID：`miliastra-toolbox`）。
+<p>
+  <img align="left" src="./assets/logo.svg" width="112" height="112" alt="Antigravity Miliastra Toolbox Logo">
+</p>
 
-本项目是 [antigravity-miliastra-simulator](https://github.com/fengzhou0w0/antigravity-miliastra-simulator) 的**官方推荐伴生插件**：安装模拟器进行 2D + Lua 游戏开发时，建议同时安装本插件，以获得完整的服务端节点图与客户端 2D 控件/Lua API 知识库检索能力。
+<p>将 <a href="https://github.com/duduk233/Miliastra-toolbox">Miliastra-toolbox</a>（千星沙箱 / 《原神》千星奇域 UGC 编辑器知识库）打包为独立的 <strong>Google Antigravity</strong> 全局插件（插件 ID：<code>miliastra-toolbox</code>）。</p>
+
+<p>本项目是 <a href="https://github.com/fengzhou0w0/antigravity-miliastra-simulator">antigravity-miliastra-simulator</a> 的<strong>官方推荐伴生插件</strong>，为 2D + Lua 与服务端节点图开发提供即开即用的知识库检索能力。</p>
+
+<br clear="left" />
+
+<p align="center">
+  <a href="https://github.com/fengzhou0w0/antigravity-miliastra-simulator">伴生模拟器插件</a> |
+  <a href="https://github.com/duduk233/Miliastra-toolbox">上游知识库仓库</a> |
+  <a href="./THIRD_PARTY_NOTICES.md">第三方声明</a>
+</p>
+
+<p align="center">
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" height="20"></a>
+  <a href="https://antigravity.google/"><img src="https://img.shields.io/badge/Antigravity-2.0%20Plugin-4F46E5.svg" alt="Antigravity 2.0 Plugin" height="20"></a>
+  <a href="./mcp_config.json"><img src="https://img.shields.io/badge/MCP-Streamable%20HTTP-38BDF8.svg" alt="MCP Streamable HTTP" height="20"></a>
+  <a href="./plugin.json"><img src="https://img.shields.io/badge/Version-1.2.0-10B981.svg" alt="Version 1.2.0" height="20"></a>
+</p>
 
 ## 包含内容
 
