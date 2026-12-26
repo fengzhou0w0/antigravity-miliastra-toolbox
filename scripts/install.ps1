@@ -27,18 +27,21 @@ foreach ($f in $TopFiles) {
     }
 }
 
-$SkillsSrc = Join-Path $RepoRoot "skills"
-$SkillsDst = Join-Path $TargetDir "skills"
-if (Test-Path $SkillsSrc) {
-    if (Test-Path $SkillsDst) {
-        try {
-            Remove-Item -Path $SkillsDst -Recurse -Force -ErrorAction Stop
-        } catch {
-            Write-Host "    Note: skills directory is in use; overwriting files in place..." -ForegroundColor Yellow
+$Dirs = @("assets", "skills")
+foreach ($d in $Dirs) {
+    $srcDir = Join-Path $RepoRoot $d
+    $dstDir = Join-Path $TargetDir $d
+    if (Test-Path $srcDir) {
+        if (Test-Path $dstDir) {
+            try {
+                Remove-Item -Path $dstDir -Recurse -Force -ErrorAction Stop
+            } catch {
+                Write-Host "    Note: $d directory is in use; overwriting files in place..." -ForegroundColor Yellow
+            }
         }
+        New-Item -ItemType Directory -Force -Path $dstDir | Out-Null
+        Copy-Item -Path (Join-Path $srcDir "*") -Destination $dstDir -Recurse -Force
     }
-    New-Item -ItemType Directory -Force -Path $SkillsDst | Out-Null
-    Copy-Item -Path (Join-Path $SkillsSrc "*") -Destination $SkillsDst -Recurse -Force
 }
 
 Write-Host "==> [2/2] Refreshing Antigravity Language Server MCP registry (if active)..." -ForegroundColor Cyan

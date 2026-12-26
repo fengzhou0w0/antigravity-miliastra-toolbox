@@ -12,8 +12,10 @@ for f in plugin.json mcp_config.json README.md LICENSE THIRD_PARTY_NOTICES.md CH
   [ -f "$REPO_ROOT/$f" ] && cp "$REPO_ROOT/$f" "$TARGET_DIR/$f"
 done
 
-rm -rf "$TARGET_DIR/skills"
-cp -R "$REPO_ROOT/skills" "$TARGET_DIR/skills"
+for d in assets skills; do
+  rm -rf "$TARGET_DIR/$d"
+  cp -R "$REPO_ROOT/$d" "$TARGET_DIR/$d"
+done
 
 echo "==> [2/2] Done! Plugin installed at: $TARGET_DIR"
 echo "Manage in Antigravity Customizations: customization://miliastra-toolbox"

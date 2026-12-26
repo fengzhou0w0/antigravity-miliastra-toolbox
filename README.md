@@ -1,4 +1,4 @@
-# 千星奇域工具箱（Antigravity Miliastra Toolbox）
+# 反重力千星工具箱
 
 将 [Miliastra-toolbox](https://github.com/duduk233/Miliastra-toolbox)（千星沙箱 / 《原神》千星奇域 UGC 编辑器知识库）打包为独立的 **Google Antigravity** 全局插件（插件 ID：`miliastra-toolbox`）。
 
@@ -56,3 +56,4 @@ node scripts/sync-upstream.mjs --sync
 
 - 上游知识库平台与 Skill 来源于 `duduk233` 的 [Miliastra-toolbox](https://github.com/duduk233/Miliastra-toolbox) 与 [dsh-plugin-miliastra-toolbox](https://github.com/duduk233/dsh-plugin-miliastra-toolbox)。
 - 详见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) 与 [LICENSE](./LICENSE)。
+

@@ -3,6 +3,7 @@
   "displayName": "千星奇域工具箱",
   "version": "1.2.0",
   "description": "千星沙箱（原神千星奇域 UGC 编辑器）知识库 MCP 与双 Skill：支持服务端节点图、系统配置与排障检索，以及客户端 2D 控件与 Lua 脚本 API 查询。",
+  "logo": "assets/logo.svg",
   "author": {
     "name": "duduk233",
     "url": "https://github.com/duduk233"
