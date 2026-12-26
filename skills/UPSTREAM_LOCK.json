@@ -1,0 +1,24 @@
+{
+  "syncedAt": "2026-12-26T15:00:13.189Z",
+  "upstreams": [
+    {
+      "repo": "duduk233/Miliastra-toolbox",
+      "url": "https://github.com/duduk233/Miliastra-toolbox.git",
+      "commit": "78a1166b1ea6cbd4d7783d955d19ae3e4e68491b",
+      "fileSha256": {
+        "skills/miliastra-knowledge/references/tools.md": "d1288df452d30097445df0c56175e190f64a0ecc9ba719f31002dc758354f77a",
+        "skills/miliastra-knowledge/SKILL.md": "c35872a2d13917c1af34011cede93d8c0d589dece930c4ea8fb5a1b4e40ec5ce",
+        "skills/miliastra-knowledge-lua/SKILL.md": "d567367bec00744182dfd48f95e497e16ce2ab4c0b6a155b1de41fccb0d4f89c"
+      },
+      "note": "references/tools.md is synced verbatim; SKILL.md files are track-only to preserve Antigravity MCP-first adaptations."
+    },
+    {
+      "repo": "duduk233/dsh-plugin-miliastra-toolbox",
+      "url": "https://github.com/duduk233/dsh-plugin-miliastra-toolbox.git",
+      "commit": "59f978a9a5b94e0685424f9aa53df944b4d9066e",
+      "version": "0.2.0",
+      "license": "MIT",
+      "note": "Tracked for tool list / API parity checks."
+    }
+  ]
+}

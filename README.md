@@ -40,6 +40,18 @@ bash ./scripts/install.sh
 
 两个插件彼此解耦、可按需单独启停；但在使用 `antigravity-miliastra-simulator` 的七步工作流时，系统会直接调用本插件提供的 `miliastra-toolbox_miliastra-toolbox` MCP 工具（`list_client_documents` / `get_client_document` 等）查询客户端控件与 Lua API 文档。因此强烈建议一并安装并保持启用状态。
 
+## 同步上游更新
+
+知识库文档在远端服务端实时更新，通常无需升级本地插件。如需核对或同步上游 `duduk233/Miliastra-toolbox` 的参考文件与 Skill 变动：
+
+```bash
+# 只读检查是否有上游变更
+node scripts/sync-upstream.mjs --check
+
+# 自动更新 references/tools.md 并刷新 skills/UPSTREAM_LOCK.json（两份 SKILL.md 仅跟踪 SHA，避免覆盖 MCP 优先适配）
+node scripts/sync-upstream.mjs --sync
+```
+
 ## 致谢与许可
 
 - 上游知识库平台与 Skill 来源于 `duduk233` 的 [Miliastra-toolbox](https://github.com/duduk233/Miliastra-toolbox) 与 [dsh-plugin-miliastra-toolbox](https://github.com/duduk233/dsh-plugin-miliastra-toolbox)。

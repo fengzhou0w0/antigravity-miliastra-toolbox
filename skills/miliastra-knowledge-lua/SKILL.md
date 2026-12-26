@@ -39,6 +39,8 @@ description: >-
 
 客户端语料仅 10 篇，结构化工具即可覆盖，**不提供也不需要使用 `rag_search`**。
 
+**独立语料**：这批文档不在 `official/` 下，`list_documents`、`get_document`、`rag_search`、`get_node_info` 都查不到它们，必须用上述两个工具。这批文档无节点关联，返回中不含 `related_nodes`。
+
 ## 怎么选工具
 
 1. **不确定文档名 / 想浏览有哪些客户端文档** → `list_client_documents(keywords=[关键词])`（不传 `keywords` 列出全部 10 篇）
@@ -63,8 +65,14 @@ get_client_document(["客户端控件API文档"]) → 按其中的接口说明�
 get_client_document(["客户端控件容器"]) → list_client_documents(["控件"]) → get_client_document([具体控件名])
 ```
 
+**客户端脚本与控件的配合**：
+```
+get_client_document(["客户端控件和客户端脚本", "客户端控件API文档"])
+```
+
 ## 异常处理
 
+- `list_client_documents` 返回 `total=0` → 说明该部署未包含分流语料，如实告知；不要改用 `rag_search` 反复尝试
 - `get_client_document` 返回 `status="not_found"` → 先 `list_client_documents` 找候选标题再重查
 - `get_client_document` 返回 `status="too_many"` → 用更精确的关键词重查
 - `list_client_documents` 无结果 → 换更短/更通用的关键词（如「控件」「脚本」「API」）

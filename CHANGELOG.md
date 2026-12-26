@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+### 新增
+- 新增 `scripts/sync-upstream.mjs` 与 `skills/UPSTREAM_LOCK.json`，支持一键检查/同步上游 `duduk233/Miliastra-toolbox` 的 `references/tools.md`，并跟踪两份 `SKILL.md` 与 `dsh-plugin-miliastra-toolbox` 的上游变更。
+
+### 调整
+- 将上游 `miliastra-knowledge/SKILL.md` 与 `miliastra-knowledge-lua/SKILL.md` 的新增要点（独立语料说明、`排障与玩法方案`、`rag_search` 参数与截断提示、`total=0` 处理等）合并至本地 MCP 优先版本。
+- 在 `THIRD_PARTY_NOTICES.md` 中明确区分本仓库 MIT 封装脚本与上游知识库/原始技能的版权边界。
+
 ## [1.2.0] - 2026-12-26
 
 ### 新增
