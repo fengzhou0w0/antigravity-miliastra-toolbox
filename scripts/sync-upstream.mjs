@@ -24,8 +24,40 @@ const TRACKED_FILES = [
   { path: 'skills/miliastra-knowledge-lua/SKILL.md', syncMode: 'track-only' },
 ];
 
-const args = new Set(process.argv.slice(2));
-const doSync = args.has('--sync');
+const rawArgs = process.argv.slice(2);
+const doSync = rawArgs.includes('--sync');
+
+function resolveLocalMirrorArg(argv) {
+  for (let i = 0; i < argv.length; i++) {
+    if (argv[i] === '--local-mirror' && argv[i + 1]) {
+      return resolve(argv[i + 1]);
+    }
+  }
+  return process.env.MILIASTRA_LOCAL_MIRROR_DIR ? resolve(process.env.MILIASTRA_LOCAL_MIRROR_DIR) : null;
+}
+
+const localMirrorRoot = resolveLocalMirrorArg(rawArgs);
+
+function readLocalCommit(repoDir, repoName) {
+  if (existsSync(join(repoDir, '.git'))) {
+    try {
+      return execFileSync('git', ['rev-parse', 'HEAD'], {
+        cwd: repoDir,
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'pipe'],
+      }).trim();
+    } catch {}
+  }
+  const reportPath = join(localMirrorRoot, 'upstream', 'sync-report.json');
+  if (existsSync(reportPath)) {
+    try {
+      const report = JSON.parse(readFileSync(reportPath, 'utf8'));
+      const entry = report?.repos?.find((r) => r.name === repoName);
+      if (entry?.commit) return entry.commit;
+    } catch {}
+  }
+  return 'local-mirror';
+}
 
 function sha256(buf) {
   return createHash('sha256').update(buf).digest('hex');
@@ -74,11 +106,29 @@ function readLock() {
 const prevLock = readLock();
 console.log(`[upstream] Mode: ${doSync ? 'SYNC' : 'CHECK'}`);
 
-const [toolboxSha, dshPluginSha, dshPkgText] = await Promise.all([
-  Promise.resolve().then(() => getRemoteHead(TOOLBOX_REPO)),
-  Promise.resolve().then(() => getRemoteHead(DSH_PLUGIN_REPO)),
-  fetchText(`${DSH_PLUGIN_RAW}/package.json`),
-]);
+let toolboxSha;
+let dshPluginSha;
+let dshPkgText;
+let readTrackedFile;
+
+if (localMirrorRoot) {
+  const tbDir = join(localMirrorRoot, 'upstream', 'Miliastra-toolbox');
+  const dshDir = join(localMirrorRoot, 'upstream', 'dsh-plugin-miliastra-toolbox');
+  if (!existsSync(tbDir) || !existsSync(dshDir)) {
+    throw new Error(`Local source directories missing under ${join(localMirrorRoot, 'upstream')}`);
+  }
+  toolboxSha = readLocalCommit(tbDir, 'Miliastra-toolbox');
+  dshPluginSha = readLocalCommit(dshDir, 'dsh-plugin-miliastra-toolbox');
+  dshPkgText = readFileSync(join(dshDir, 'package.json'), 'utf8');
+  readTrackedFile = async (relPath) => readFileSync(join(tbDir, relPath), 'utf8');
+} else {
+  [toolboxSha, dshPluginSha, dshPkgText] = await Promise.all([
+    Promise.resolve().then(() => getRemoteHead(TOOLBOX_REPO)),
+    Promise.resolve().then(() => getRemoteHead(DSH_PLUGIN_REPO)),
+    fetchText(`${DSH_PLUGIN_RAW}/package.json`),
+  ]);
+  readTrackedFile = async (relPath) => fetchText(`${TOOLBOX_RAW}/${relPath}`);
+}
 
 const dshPkg = JSON.parse(dshPkgText);
 const dshVersion = dshPkg.version ?? 'unknown';
@@ -92,7 +142,7 @@ const newHashes = {};
 let hasDrift = false;
 
 for (const item of TRACKED_FILES) {
-  const upstreamText = normalizeLf(await fetchText(`${TOOLBOX_RAW}/${item.path}`));
+  const upstreamText = normalizeLf(await readTrackedFile(item.path));
   const upstreamHash = sha256(Buffer.from(upstreamText, 'utf8'));
   newHashes[item.path] = upstreamHash;
 

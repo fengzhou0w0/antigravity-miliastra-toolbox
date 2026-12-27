@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: MIT
 # Windows one-click installer for antigravity-miliastra-toolbox -> ~/.gemini/config/plugins/miliastra-toolbox
 param(
-    [string]$TargetDir = (Join-Path $HOME ".gemini\config\plugins\miliastra-toolbox")
+    [string]$TargetDir = (Join-Path $HOME ".gemini\config\plugins\miliastra-toolbox"),
+    [string]$McpUrl = $env:MILIASTRA_MCP_URL
 )
 
 $ErrorActionPreference = "Stop"
@@ -41,6 +42,17 @@ foreach ($d in $Dirs) {
         }
         New-Item -ItemType Directory -Force -Path $dstDir | Out-Null
         Copy-Item -Path (Join-Path $srcDir "*") -Destination $dstDir -Recurse -Force
+    }
+}
+
+if ($McpUrl) {
+    $cfgPath = Join-Path $TargetDir "mcp_config.json"
+    if (Test-Path $cfgPath) {
+        $cfg = Get-Content -Path $cfgPath -Raw -Encoding UTF8 | ConvertFrom-Json
+        if ($cfg.mcpServers -and $cfg.mcpServers."miliastra-toolbox") {
+            $cfg.mcpServers."miliastra-toolbox".url = $McpUrl
+            $cfg | ConvertTo-Json -Depth 10 | Set-Content -Path $cfgPath -Encoding UTF8
+        }
     }
 }
 

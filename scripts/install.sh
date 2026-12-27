@@ -17,5 +17,18 @@ for d in assets skills; do
   cp -R "$REPO_ROOT/$d" "$TARGET_DIR/$d"
 done
 
+if [ -n "${MILIASTRA_MCP_URL:-}" ] && [ -f "$TARGET_DIR/mcp_config.json" ]; then
+  node -e '
+    const fs = require("node:fs");
+    const p = process.argv[1];
+    const url = process.argv[2];
+    const cfg = JSON.parse(fs.readFileSync(p, "utf8"));
+    if (cfg?.mcpServers?.["miliastra-toolbox"]) {
+      cfg.mcpServers["miliastra-toolbox"].url = url;
+      fs.writeFileSync(p, JSON.stringify(cfg, null, 2) + "\n", "utf8");
+    }
+  ' "$TARGET_DIR/mcp_config.json" "$MILIASTRA_MCP_URL"
+fi
+
 echo "==> [2/2] Done! Plugin installed at: $TARGET_DIR"
 echo "Manage in Antigravity Customizations: customization://miliastra-toolbox"

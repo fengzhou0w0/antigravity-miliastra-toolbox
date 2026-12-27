@@ -8,6 +8,7 @@
 - 美化 `README.md` 顶部排版：嵌入 `assets/logo.svg` 图标，采用居中标题、左图右文简介、居中快捷链接与徽章栏布局。
 
 ### 新增
+- 安装与上游校验脚本支持通过可选参数或环境变量指定自定义 MCP 地址与本地同步目录，默认行为保持不变。
 - 新增插件图标 `assets/logo.svg`（与 `antigravity-miliastra-simulator` 同系列深靛蓝+金色视觉风格），并在 `plugin.json` 与安装脚本中配置部署。
 - 新增 `scripts/sync-upstream.mjs` 与 `skills/UPSTREAM_LOCK.json`，支持一键检查/同步上游 `duduk233/Miliastra-toolbox` 的 `references/tools.md`，并跟踪两份 `SKILL.md` 与 `dsh-plugin-miliastra-toolbox` 的上游变更。
 
