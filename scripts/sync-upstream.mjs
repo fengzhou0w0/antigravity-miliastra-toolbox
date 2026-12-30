@@ -178,6 +178,24 @@ for (const item of TRACKED_FILES) {
   }
 }
 
+const prevDshPlugin = prevLock?.upstreams?.find(
+  (u) => u.repo === 'duduk233/dsh-plugin-miliastra-toolbox'
+);
+if (!doSync) {
+  if (!prevDshPlugin) {
+    console.log('[info] BASELINE RECORDED (track-only): duduk233/dsh-plugin-miliastra-toolbox');
+  } else if (prevDshPlugin.commit !== dshPluginSha || prevDshPlugin.version !== dshVersion) {
+    hasDrift = true;
+    console.log(
+      `[check] UPSTREAM CHANGED: duduk233/dsh-plugin-miliastra-toolbox ` +
+        `${String(prevDshPlugin.commit ?? 'unknown').slice(0, 10)} (v${prevDshPlugin.version ?? 'unknown'}) -> ` +
+        `${dshPluginSha.slice(0, 10)} (v${dshVersion})`
+    );
+  } else {
+    console.log('[ok] NO UPSTREAM CHANGE: duduk233/dsh-plugin-miliastra-toolbox');
+  }
+}
+
 if (doSync) {
   const lock = {
     syncedAt: new Date().toISOString(),

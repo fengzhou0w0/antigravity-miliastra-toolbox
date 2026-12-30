@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-26T15:00:13.189Z",
+  "syncedAt": "2026-12-30T07:30:17.950Z",
   "upstreams": [
     {
       "repo": "duduk233/Miliastra-toolbox",
@@ -15,8 +15,8 @@
     {
       "repo": "duduk233/dsh-plugin-miliastra-toolbox",
       "url": "https://github.com/duduk233/dsh-plugin-miliastra-toolbox.git",
-      "commit": "59f978a9a5b94e0685424f9aa53df944b4d9066e",
-      "version": "0.2.0",
+      "commit": "9622b03ad11c439abfa0cfcd509de09ee43b405b",
+      "version": "0.3.0",
       "license": "MIT",
       "note": "Tracked for tool list / API parity checks."
     }

@@ -1,12 +1,12 @@
 ---
 name: miliastra-knowledge-lua
 description: >-
-  查询千星奇域客户端脚本（lua）与 2D 界面控件知识库（共 10 篇文档）。当用户进行千星奇域 2D + lua 脚本游戏制作、询问客户端控件（客户端控件容器、文本视窗、预设按钮、按键提示、光标检测区域、网格视窗、模板引用、容器节点等）配置、客户端 lua 脚本挂载/调用方式或客户端控件 API 时使用。服务端节点图与玩法逻辑问题改用 miliastra-knowledge。
+  查询千星奇域客户端脚本（lua）与 2D 界面控件知识库。当用户进行千星奇域 2D + lua 脚本游戏制作、询问客户端控件（客户端控件容器、文本视窗、预设按钮、按键提示、光标检测区域、网格视窗、模板引用、容器节点等）配置、客户端 lua 脚本挂载/调用方式或客户端控件 API 时使用。服务端节点图与玩法逻辑问题改用 miliastra-knowledge。
 ---
 
 # 千星奇域客户端脚本（lua）知识库查询
 
-仅覆盖千星奇域 **2D + lua 脚本游戏制作**（客户端 UI 编程）语料：客户端控件与客户端脚本文档，共 10 篇。
+仅覆盖千星奇域 **2D + lua 脚本游戏制作**（客户端 UI 编程）语料：客户端控件与客户端脚本文档。
 
 服务端节点图、玩法逻辑、系统配置与排障问题不用本技能，改用 `miliastra-knowledge`。
 
@@ -37,13 +37,13 @@ description: >-
 | `list_client_documents` | 按关键词列出客户端控件/脚本文档标题（不含正文）；不知道精确文档名时先看有哪些 |
 | `get_client_document` | 按标题获取客户端控件/脚本文档全文；支持模糊匹配与批量获取 |
 
-客户端语料仅 10 篇，结构化工具即可覆盖，**不提供也不需要使用 `rag_search`**。
+客户端语料通过以下结构化工具查询，**不提供也不需要使用 `rag_search`**。
 
 **独立语料**：这批文档不在 `official/` 下，`list_documents`、`get_document`、`rag_search`、`get_node_info` 都查不到它们，必须用上述两个工具。这批文档无节点关联，返回中不含 `related_nodes`。
 
 ## 怎么选工具
 
-1. **不确定文档名 / 想浏览有哪些客户端文档** → `list_client_documents(keywords=[关键词])`（不传 `keywords` 列出全部 10 篇）
+1. **不确定文档名** → 先用 `list_client_documents(keywords=[关键词])` 筛选标题，仅在需要完整目录时省略 `keywords` 或传 `[]`
 2. **已知控件/文档名，要完整内容** → `get_client_document(["控件名"])`
 
 **批量原则：多个独立查询合并为一次调用**（两个工具均支持列表入参），不要拆成多轮单条调用，也不要重复相同调用。
@@ -76,7 +76,7 @@ get_client_document(["客户端控件和客户端脚本", "客户端控件API文
 - `get_client_document` 返回 `status="not_found"` → 先 `list_client_documents` 找候选标题再重查
 - `get_client_document` 返回 `status="too_many"` → 用更精确的关键词重查
 - `list_client_documents` 无结果 → 换更短/更通用的关键词（如「控件」「脚本」「API」）
-- 工具调用报错（HTTP 错误、超时等）→ 换等价关键词重试一次；若 MCP 故障可回退至 HTTP Skill API，仍失败则明确告知用户知识库不可用
+- 工具调用报错（HTTP 错误、超时等）→ 网络或超时错误不要靠更换关键词重复请求；若 MCP 故障可回退至 HTTP Skill API，仍失败则明确告知用户知识库不可用
 
 ## 输出规范
 
