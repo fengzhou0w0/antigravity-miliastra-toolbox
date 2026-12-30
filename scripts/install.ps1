@@ -10,6 +10,28 @@ $ErrorActionPreference = "Stop"
 
 $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 
+# Preserve user-customized MCP URL when upgrading in place without an explicit -McpUrl override
+$ExistingMcpUrl = $null
+$ExistingCfgPath = Join-Path $TargetDir "mcp_config.json"
+$DefaultMcpUrl = $null
+$SrcCfgPath = Join-Path $RepoRoot "mcp_config.json"
+if (Test-Path $SrcCfgPath) {
+    try {
+        $srcCfg = Get-Content -Path $SrcCfgPath -Raw -Encoding UTF8 | ConvertFrom-Json
+        $DefaultMcpUrl = $srcCfg.mcpServers."miliastra-toolbox".url
+    } catch {}
+}
+if (-not $McpUrl -and (Test-Path $ExistingCfgPath)) {
+    try {
+        $oldCfg = Get-Content -Path $ExistingCfgPath -Raw -Encoding UTF8 | ConvertFrom-Json
+        $oldUrl = $oldCfg.mcpServers."miliastra-toolbox".url
+        if ($oldUrl -and $oldUrl -ne $DefaultMcpUrl) {
+            $ExistingMcpUrl = $oldUrl
+        }
+    } catch {}
+}
+$EffectiveMcpUrl = if ($McpUrl) { $McpUrl } else { $ExistingMcpUrl }
+
 Write-Host "==> [1/2] Deploying plugin bundle to $TargetDir..." -ForegroundColor Cyan
 New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null
 
@@ -45,13 +67,19 @@ foreach ($d in $Dirs) {
     }
 }
 
-if ($McpUrl) {
+if ($EffectiveMcpUrl) {
     $cfgPath = Join-Path $TargetDir "mcp_config.json"
     if (Test-Path $cfgPath) {
         $cfg = Get-Content -Path $cfgPath -Raw -Encoding UTF8 | ConvertFrom-Json
         if ($cfg.mcpServers -and $cfg.mcpServers."miliastra-toolbox") {
-            $cfg.mcpServers."miliastra-toolbox".url = $McpUrl
-            $cfg | ConvertTo-Json -Depth 10 | Set-Content -Path $cfgPath -Encoding UTF8
+            $cfg.mcpServers."miliastra-toolbox".url = $EffectiveMcpUrl
+            $jsonOut = ($cfg | ConvertTo-Json -Depth 10) + "`n"
+            [System.IO.File]::WriteAllText($cfgPath, $jsonOut, [System.Text.UTF8Encoding]::new($false))
+            if (-not $McpUrl -and $ExistingMcpUrl) {
+                Write-Host "    Preserved custom MCP URL: $EffectiveMcpUrl" -ForegroundColor Yellow
+            }
+        } else {
+            Write-Host "    Warning: mcp_config.json is missing mcpServers.miliastra-toolbox; custom MCP URL was not applied." -ForegroundColor Yellow
         }
     }
 }

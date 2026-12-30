@@ -1,0 +1,87 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing tag to publish/update (e.g. v1.2.0)'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  github-release:
+    name: Publish GitHub Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref }}
+
+      - name: Prepare release title and notes
+        shell: bash
+        env:
+          INPUT_TAG: ${{ github.event.inputs.tag }}
+        run: |
+          TAG="${INPUT_TAG:-$GITHUB_REF_NAME}"
+          VER="${TAG#v}"
+          echo "RELEASE_TAG=${TAG}" >> "$GITHUB_ENV"
+          echo "RELEASE_TITLE=${TAG} — 反重力千星工具箱" >> "$GITHUB_ENV"
+
+          NOTES_FILE="docs/release-notes/${TAG}.md"
+          if [ -f "$NOTES_FILE" ]; then
+            cp "$NOTES_FILE" release-notes.md
+          else
+            node -e '
+              const fs = require("node:fs");
+              const ver = process.argv[1];
+              const lines = fs.readFileSync("CHANGELOG.md", "utf8").replace(/\r\n/g, "\n").split("\n");
+              const headerPrefix = `## [${ver}]`;
+              let start = -1;
+              let end = lines.length;
+              for (let i = 0; i < lines.length; i++) {
+                if (start === -1 && lines[i].startsWith(headerPrefix)) {
+                  start = i + 1;
+                } else if (start !== -1 && lines[i].startsWith("## [")) {
+                  end = i;
+                  break;
+                }
+              }
+              const section = start !== -1 ? lines.slice(start, end).join("\n").trim() : "";
+              const body = [
+                `## 反重力千星工具箱 v${ver}`,
+                "",
+                section || `Release v${ver}`,
+                "",
+                "### 快速安装 / 更新",
+                "```powershell",
+                "# Windows (PowerShell)",
+                "pwsh -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\install.ps1",
+                "```",
+                "```bash",
+                "# macOS / Linux",
+                "bash ./scripts/install.sh",
+                "```",
+                "",
+                `也可在配套插件 \`antigravity-miliastra-simulator\` 左上角「⚙ 设置」面板中一键检查与拉取更新。`,
+                "",
+                `完整变更记录见 [CHANGELOG.md](https://github.com/${process.env.GITHUB_REPOSITORY}/blob/main/CHANGELOG.md)，第三方声明见 [THIRD_PARTY_NOTICES.md](https://github.com/${process.env.GITHUB_REPOSITORY}/blob/main/THIRD_PARTY_NOTICES.md)。`,
+              ].join("\n");
+              fs.writeFileSync("release-notes.md", body + "\n", "utf8");
+            ' "$VER"
+          fi
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release edit "$RELEASE_TAG" --title "$RELEASE_TITLE" --notes-file release-notes.md
+          else
+            gh release create "$RELEASE_TAG" --verify-tag --title "$RELEASE_TITLE" --notes-file release-notes.md
+          fi

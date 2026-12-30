@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: ${{ matrix.os }} / Node ${{ matrix.node }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [22]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ matrix.node }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Validate JSON manifests and lockfile
+        shell: bash
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const files = ["plugin.json", "mcp_config.json", "skills/UPSTREAM_LOCK.json"];
+            for (const f of files) {
+              const data = JSON.parse(fs.readFileSync(f, "utf8"));
+              if (f === "plugin.json") {
+                if (!/^\d+\.\d+\.\d+/.test(String(data.version || ""))) {
+                  throw new Error(`Invalid semver version in ${f}: ${data.version}`);
+                }
+                if (!data.name) throw new Error(`Missing name in ${f}`);
+              }
+              if (f === "mcp_config.json") {
+                if (!data?.mcpServers?.["miliastra-toolbox"]?.url) {
+                  throw new Error(`Missing miliastra-toolbox MCP url in ${f}`);
+                }
+              }
+              console.log(`[ok] ${f}`);
+            }
+          '
+
+      - name: Validate script syntax
+        shell: bash
+        run: |
+          node --check scripts/sync-upstream.mjs
+          bash -n scripts/install.sh
+          echo "[ok] script syntax"
